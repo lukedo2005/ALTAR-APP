@@ -1,11 +1,17 @@
 import SectionLabel from "../components/SectionLabel";
 import altarMark from "../assets/altar-mark.png";
 import WordMark from "../components/WordMark";
+import InstagramIcon from "../components/icons/InstagramIcon";
+import SpotifyIcon from "../components/icons/SpotifyIcon";
+import YoutubeIcon from "../components/icons/YoutubeIcon";
 import {
   CHAPEL_SESSION_ADDRESS,
   CHAPEL_SESSION_LOCATION,
   CHAPEL_SESSION_TIME,
 } from "../data/sessions";
+
+const SPOTIFY_URL = "https://open.spotify.com/show/3UGEPuXrYYLkOP0vHLACzf";
+const YOUTUBE_URL = "https://www.youtube.com/@At.thealtar";
 
 export default function About() {
   return (
@@ -84,6 +90,38 @@ export default function About() {
         </p>
       </section>
 
+      {/* Podcast */}
+      <section className="mt-6">
+        <SectionLabel>The Altar Podcast</SectionLabel>
+        <p className="mt-2 font-body text-sm text-altar-grey">
+          Listen wherever you get your podcasts.
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <a
+            href={SPOTIFY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center gap-2 rounded-2xl border border-altar-line bg-white py-5 active:scale-[0.99]"
+          >
+            <SpotifyIcon size={26} className="text-altar-red" />
+            <span className="font-display text-xs uppercase tracking-[0.15em] text-altar-ink">
+              Spotify
+            </span>
+          </a>
+          <a
+            href={YOUTUBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center gap-2 rounded-2xl border border-altar-line bg-white py-5 active:scale-[0.99]"
+          >
+            <YoutubeIcon size={26} className="text-altar-red" />
+            <span className="font-display text-xs uppercase tracking-[0.15em] text-altar-ink">
+              YouTube
+            </span>
+          </a>
+        </div>
+      </section>
+
       {/* Connect */}
       <section className="mt-6">
         <SectionLabel>Follow Along</SectionLabel>
@@ -96,7 +134,9 @@ export default function About() {
           <span className="font-display text-[11px] uppercase tracking-[0.15em] text-altar-grey">
             Instagram
           </span>
-          <span className="font-body font-semibold text-altar-red">@at.thealtar</span>
+          <span className="flex items-center gap-1.5 font-body font-semibold text-altar-red">
+            <InstagramIcon size={14} /> @at.thealtar
+          </span>
         </a>
         <a
           href="mailto:thealtar24@gmail.com"

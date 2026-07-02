@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AtSign } from "lucide-react";
 import altarMark from "../assets/altar-mark.png";
 import WordMark from "../components/WordMark";
 import SectionLabel from "../components/SectionLabel";
+import InstagramIcon from "../components/icons/InstagramIcon";
 import {
   CHAPEL_SESSION_ADDRESS,
   CHAPEL_SESSION_LOCATION,
@@ -128,7 +128,7 @@ export default function Home() {
         rel="noopener noreferrer"
         className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-altar-line bg-white py-4 font-display text-xs uppercase tracking-[0.2em] text-altar-ink transition active:scale-[0.99]"
       >
-        <AtSign size={15} />
+        <InstagramIcon size={15} />
         Follow @at.thealtar
       </a>
 

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import SectionLabel from "../components/SectionLabel";
 import StarMark from "../components/StarMark";
+import InstagramIcon from "../components/icons/InstagramIcon";
 import { serveTeams } from "../data/serveTeams";
 
 export default function Connect() {
@@ -153,7 +154,9 @@ export default function Connect() {
             <span className="font-display text-[11px] uppercase tracking-[0.15em] text-altar-grey">
               Instagram
             </span>
-            <span className="font-body font-semibold text-altar-red">@at.thealtar</span>
+            <span className="flex items-center gap-1.5 font-body font-semibold text-altar-red">
+              <InstagramIcon size={14} /> @at.thealtar
+            </span>
           </a>
           <a
             href="mailto:thealtar24@gmail.com"
