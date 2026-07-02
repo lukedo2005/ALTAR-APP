@@ -27,6 +27,7 @@ export default function StudySignup() {
       return;
     }
     setSubmitted(true);
+    document.querySelector(".no-scrollbar")?.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   if (!group) {

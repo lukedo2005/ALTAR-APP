@@ -28,6 +28,7 @@ export default function Connect() {
     e.preventDefault();
     if (!request.trim()) return;
     setSubmitted(true);
+    document.querySelector(".no-scrollbar")?.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
