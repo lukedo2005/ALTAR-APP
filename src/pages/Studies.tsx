@@ -1,0 +1,83 @@
+import { useState } from "react";
+import SectionLabel from "../components/SectionLabel";
+import StarMark from "../components/StarMark";
+import { studyGroups, type StudyGroup } from "../data/studies";
+
+const FILTERS = [
+  { key: "all", label: "All" },
+  { key: "guys", label: "Guys" },
+  { key: "girls", label: "Girls" },
+  { key: "community", label: "Community" },
+] as const;
+
+type FilterKey = (typeof FILTERS)[number]["key"];
+
+function formatLeaders(leaders: string[]): string {
+  if (leaders.length <= 2) return leaders.join(" & ");
+  return `${leaders.slice(0, -1).join(", ")} & ${leaders[leaders.length - 1]}`;
+}
+
+function GroupCard({ group }: { group: StudyGroup }) {
+  const isRunClub = group.category === "community";
+  return (
+    <div className="rounded-2xl border border-white/10 p-5">
+      <div className="flex items-start justify-between gap-3">
+        <p className="font-display text-lg uppercase tracking-wide text-altar-white">
+          {group.name}
+        </p>
+        <StarMark className="mt-1 h-4 w-4 shrink-0 text-altar-red" />
+      </div>
+      {group.leaders.length > 0 ? (
+        <p className="mt-2 font-body text-sm text-altar-grey">
+          Led by {formatLeaders(group.leaders)}
+        </p>
+      ) : isRunClub ? (
+        <p className="mt-2 font-body text-sm text-altar-grey">
+          Open to everyone — high school &amp; college, girls &amp; guys.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export default function Studies() {
+  const [filter, setFilter] = useState<FilterKey>("all");
+
+  const visible =
+    filter === "all" ? studyGroups : studyGroups.filter((g) => g.category === filter);
+
+  return (
+    <div className="px-5 pb-28 pt-10">
+      <header className="text-center">
+        <SectionLabel>Discipleship</SectionLabel>
+        <h1 className="mt-2 font-script text-5xl text-altar-cream">Bible Study Groups</h1>
+        <p className="mx-auto mt-3 max-w-xs font-body text-sm text-altar-grey">
+          Discipleship starts through relationship and connection — time set aside to build
+          community, share stories, and dive deep into the Word of God together.
+        </p>
+      </header>
+
+      <div className="mt-6 flex justify-center gap-2">
+        {FILTERS.map((f) => (
+          <button
+            key={f.key}
+            onClick={() => setFilter(f.key)}
+            className={`rounded-full border px-4 py-1.5 font-display text-xs uppercase tracking-[0.15em] transition-colors ${
+              filter === f.key
+                ? "border-altar-red bg-altar-red text-altar-cream"
+                : "border-white/15 text-altar-grey"
+            }`}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-6 space-y-3">
+        {visible.map((group) => (
+          <GroupCard key={group.name} group={group} />
+        ))}
+      </div>
+    </div>
+  );
+}

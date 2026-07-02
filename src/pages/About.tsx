@@ -1,0 +1,110 @@
+import SectionLabel from "../components/SectionLabel";
+import StarMark from "../components/StarMark";
+import WordMark from "../components/WordMark";
+import {
+  CHAPEL_SESSION_ADDRESS,
+  CHAPEL_SESSION_LOCATION,
+  CHAPEL_SESSION_TIME,
+} from "../data/sessions";
+
+export default function About() {
+  return (
+    <div className="px-5 pb-28 pt-10">
+      <header className="flex flex-col items-center gap-3 text-center">
+        <StarMark className="h-8 w-8 text-altar-red" />
+        <WordMark size="sm" />
+        <p className="mx-auto mt-2 max-w-xs font-body text-sm text-altar-grey">
+          A worship and prayer ministry where together we unite in pursuit of the presence of
+          God. We believe that when we come as we are, He is faithful to transform us.
+        </p>
+      </header>
+
+      {/* Mission / Vision / Core Belief */}
+      <section className="mt-10 space-y-6">
+        <div>
+          <SectionLabel>Mission</SectionLabel>
+          <p className="mt-2 font-body text-altar-white">
+            To know God personally, dwell in His presence daily, and build community.
+          </p>
+        </div>
+        <div>
+          <SectionLabel>Vision</SectionLabel>
+          <p className="mt-2 font-body text-altar-white">
+            To create space for the presence of God to be encountered and the character of God
+            made known — expanding the territory of God's dwelling place in the hearts and
+            souls of Gen Z.
+          </p>
+        </div>
+        <div>
+          <SectionLabel>Core Belief</SectionLabel>
+          <p className="mt-2 font-body text-altar-white">
+            God is on the move in our generation, and we believe that He wants you to be a part
+            of it.
+          </p>
+        </div>
+      </section>
+
+      {/* Chapel Sessions */}
+      <section className="mt-10 rounded-2xl bg-altar-red p-6">
+        <SectionLabel color="cream">Thursday Night Worship</SectionLabel>
+        <p className="mt-2 font-script text-4xl text-altar-cream">Chapel Sessions</p>
+        <p className="mt-3 font-body text-altar-white/90">
+          Every Thursday night we gather at {CHAPEL_SESSION_LOCATION} for worship, prayer, and a
+          short teaching from the Word — space to encounter and connect with God as we worship,
+          surrender, and seek His presence.
+        </p>
+        <div className="mt-4 space-y-1 border-t border-altar-cream/20 pt-4 font-body text-sm text-altar-white/80">
+          <p>{CHAPEL_SESSION_TIME}, Thursdays</p>
+          <p>{CHAPEL_SESSION_LOCATION}</p>
+          <p>{CHAPEL_SESSION_ADDRESS}</p>
+        </div>
+      </section>
+
+      {/* Outreach */}
+      <section className="mt-10">
+        <SectionLabel>Outreach</SectionLabel>
+        <p className="mt-2 font-body text-altar-white">
+          The Altar was launched on October 7th, 2024 by a team of eight teenagers hungry for
+          the presence of God. What began with a little over 60 high school students has since
+          grown to reach high school and college students across the metro area, gathering
+          monthly and now weekly at Chapel Sessions to worship together.
+        </p>
+        <p className="mt-3 font-body text-altar-white">
+          Discipleship starts through relationship and connection. Beyond Thursday nights, our
+          Bible Studies and Small Groups create ongoing space to build community, share stories,
+          and dive deep into the Word together — and RUN CLUB welcomes anyone, any grade, into
+          that same community outside a formal study setting.
+        </p>
+        <p className="mt-3 font-body italic text-altar-grey">
+          Jehovah Shammah — "The Lord is There." Our anthem cry as we step aside and unite with a
+          generation seeking the Lord.
+        </p>
+      </section>
+
+      {/* Connect */}
+      <section className="mt-10">
+        <SectionLabel>Follow Along</SectionLabel>
+        <a
+          href="https://instagram.com/at.thealtar"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 flex items-center justify-between rounded-2xl border border-white/10 px-5 py-4 active:bg-white/5"
+        >
+          <span className="font-body text-altar-white">Instagram</span>
+          <span className="font-display text-xs uppercase tracking-[0.15em] text-altar-red">
+            @at.thealtar
+          </span>
+        </a>
+        <a
+          href="mailto:thealtar24@gmail.com"
+          className="mt-3 flex items-center justify-between rounded-2xl border border-white/10 px-5 py-4 active:bg-white/5"
+        >
+          <span className="font-body text-altar-white">Email</span>
+          <span className="font-display text-xs uppercase tracking-[0.15em] text-altar-red">
+            thealtar24@gmail.com
+          </span>
+        </a>
+      </section>
+    </div>
+  );
+}
