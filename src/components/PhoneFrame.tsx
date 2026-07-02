@@ -1,6 +1,9 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
+import { Bell } from "lucide-react";
 import StarMark from "./StarMark";
 import BottomNav from "./BottomNav";
+import NotificationsSheet from "./NotificationsSheet";
+import { getNotifications, type NotificationItem } from "../data/notifications";
 
 function StatusBar() {
   return (
@@ -12,16 +15,36 @@ function StatusBar() {
   );
 }
 
-function Header() {
+function Header({ unreadCount, onBell }: { unreadCount: number; onBell: () => void }) {
   return (
-    <div className="flex h-[52px] items-center justify-center gap-2 border-b border-altar-line bg-white px-[18px]">
-      <StarMark className="h-4 w-4 text-altar-red" />
-      <span className="font-display text-sm tracking-wide text-altar-ink">The Altar</span>
+    <div className="flex h-[52px] items-center justify-between border-b border-altar-line bg-white px-[18px]">
+      <div className="flex items-center gap-2">
+        <StarMark className="h-4 w-4 text-altar-red" />
+        <span className="font-display text-sm tracking-wide text-altar-ink">The Altar</span>
+      </div>
+      <button onClick={onBell} className="relative" aria-label="Notifications">
+        <Bell size={20} className="text-altar-grey" />
+        {unreadCount > 0 && (
+          <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border-2 border-white bg-altar-red" />
+        )}
+      </button>
     </div>
   );
 }
 
 export default function PhoneFrame({ children }: { children: ReactNode }) {
+  const [notifications, setNotifications] = useState<NotificationItem[]>(getNotifications());
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const unreadCount = notifications.filter((n) => n.unread).length;
+
+  function markRead(id: string) {
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, unread: false } : n)));
+  }
+
+  function markAllRead() {
+    setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
+  }
+
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-altar-mist p-3 sm:p-6">
       <div
@@ -35,7 +58,7 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
         }}
       >
         <StatusBar />
-        <Header />
+        <Header unreadCount={unreadCount} onBell={() => setSheetOpen(true)} />
         <div
           className="no-scrollbar absolute inset-x-0 bottom-[74px] overflow-y-auto"
           style={{ top: 96 }}
@@ -43,6 +66,13 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
           {children}
         </div>
         <BottomNav />
+        <NotificationsSheet
+          open={sheetOpen}
+          items={notifications}
+          onClose={() => setSheetOpen(false)}
+          onMarkRead={markRead}
+          onMarkAllRead={markAllRead}
+        />
       </div>
     </div>
   );
