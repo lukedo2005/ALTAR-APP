@@ -1,4 +1,10 @@
-import { CHAPEL_SESSION_LOCATION, CHAPEL_SESSION_TIME, formatSessionDate, getUpcomingThursdays } from "./sessions";
+import {
+  CHAPEL_SESSION_LOCATION,
+  CHAPEL_SESSION_TIME,
+  formatSessionDate,
+  getUpcomingSessions,
+  isSessionToday,
+} from "./sessions";
 
 export type NotificationItem = {
   id: string;
@@ -37,20 +43,31 @@ const LEADER_MESSAGE = {
 /** Builds today's notification set: verse of the day, a Chapel Session reminder, and a leader message. */
 export function getNotifications(): NotificationItem[] {
   const verse = dailyVerse();
-  const nextSession = getUpcomingThursdays(1)[0];
-  const isTonight = new Date().getDay() === 4;
+  const nextSession = getUpcomingSessions(1)[0];
+  const isTonight = nextSession ? isSessionToday(nextSession) : false;
+
+  const reminder: NotificationItem = nextSession
+    ? {
+        id: "reminder",
+        icon: "reminder",
+        title: isTonight ? "Chapel Session Tonight" : "Next Chapel Session",
+        body: isTonight
+          ? `${CHAPEL_SESSION_TIME} at ${CHAPEL_SESSION_LOCATION} — come as you are.`
+          : `${formatSessionDate(nextSession)}, ${CHAPEL_SESSION_TIME} at ${CHAPEL_SESSION_LOCATION}.`,
+        time: isTonight ? "Today" : "This week",
+        unread: true,
+      }
+    : {
+        id: "reminder",
+        icon: "reminder",
+        title: "New Dates Coming Soon",
+        body: "We'll post the next round of Chapel Sessions soon — follow @at.thealtar so you don't miss it.",
+        time: "This week",
+        unread: true,
+      };
 
   return [
-    {
-      id: "reminder",
-      icon: "reminder",
-      title: isTonight ? "Chapel Session Tonight" : "Next Chapel Session",
-      body: isTonight
-        ? `${CHAPEL_SESSION_TIME} at ${CHAPEL_SESSION_LOCATION} — come as you are.`
-        : `${formatSessionDate(nextSession)}, ${CHAPEL_SESSION_TIME} at ${CHAPEL_SESSION_LOCATION}.`,
-      time: isTonight ? "Today" : "This week",
-      unread: true,
-    },
+    reminder,
     {
       id: "message",
       icon: "message",

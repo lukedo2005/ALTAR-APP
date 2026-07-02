@@ -10,7 +10,7 @@ import {
   CHAPEL_SESSION_TIME,
   formatSessionDate,
   formatSessionDateShort,
-  getUpcomingThursdays,
+  getUpcomingSessions,
 } from "../data/sessions";
 
 const ROTATING_LINES = [
@@ -29,7 +29,7 @@ const WHAT_IFS = [
 
 export default function Home() {
   const [lineIndex, setLineIndex] = useState(0);
-  const sessions = getUpcomingThursdays(4);
+  const sessions = getUpcomingSessions();
   const nextSession = sessions[0];
 
   useEffect(() => {
@@ -62,13 +62,21 @@ export default function Home() {
         style={{ boxShadow: "0 12px 22px -14px rgba(204,0,0,0.7)" }}
       >
         <SectionLabel color="cream">Next Chapel Session</SectionLabel>
-        <p className="mt-3 font-display text-3xl uppercase tracking-wide text-white">
-          {formatSessionDate(nextSession)}
-        </p>
-        <p className="mt-1 font-body text-white/90">
-          {CHAPEL_SESSION_TIME} · {CHAPEL_SESSION_LOCATION}
-        </p>
-        <p className="mt-1 font-body text-sm text-white/70">{CHAPEL_SESSION_ADDRESS}</p>
+        {nextSession ? (
+          <>
+            <p className="mt-3 font-display text-3xl uppercase tracking-wide text-white">
+              {formatSessionDate(nextSession)}
+            </p>
+            <p className="mt-1 font-body text-white/90">
+              {CHAPEL_SESSION_TIME} · {CHAPEL_SESSION_LOCATION}
+            </p>
+            <p className="mt-1 font-body text-sm text-white/70">{CHAPEL_SESSION_ADDRESS}</p>
+          </>
+        ) : (
+          <p className="mt-3 font-body text-white/90">
+            New dates coming soon — check back or follow @at.thealtar.
+          </p>
+        )}
         <Link
           to="/about"
           className="mt-4 inline-block font-display text-xs uppercase tracking-[0.2em] text-white underline underline-offset-4"
@@ -78,21 +86,23 @@ export default function Home() {
       </section>
 
       {/* Upcoming dates */}
-      <section className="mt-7">
-        <SectionLabel>Upcoming Sessions</SectionLabel>
-        <ul className="mt-3 divide-y divide-altar-line rounded-2xl border border-altar-line bg-white">
-          {sessions.map((date, i) => (
-            <li key={i} className="flex items-center justify-between px-4 py-3.5">
-              <span className="font-body font-semibold text-altar-ink">
-                {formatSessionDateShort(date)}
-              </span>
-              <span className="font-display text-xs uppercase tracking-[0.15em] text-altar-grey">
-                Thursday · {CHAPEL_SESSION_TIME}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {sessions.length > 0 && (
+        <section className="mt-7">
+          <SectionLabel>Upcoming Sessions</SectionLabel>
+          <ul className="mt-3 divide-y divide-altar-line rounded-2xl border border-altar-line bg-white">
+            {sessions.map((date, i) => (
+              <li key={i} className="flex items-center justify-between px-4 py-3.5">
+                <span className="font-body font-semibold text-altar-ink">
+                  {formatSessionDateShort(date)}
+                </span>
+                <span className="font-display text-xs uppercase tracking-[0.15em] text-altar-grey">
+                  {date.toLocaleDateString("en-US", { weekday: "short" })} · {CHAPEL_SESSION_TIME}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Quick links */}
       <section className="mt-7 grid grid-cols-2 gap-3">
