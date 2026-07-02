@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import PhoneFrame from "./components/PhoneFrame";
 import Home from "./pages/Home";
 import Studies from "./pages/Studies";
+import StudySignup from "./pages/StudySignup";
 import Connect from "./pages/Connect";
 import About from "./pages/About";
 
@@ -12,6 +13,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/studies" element={<Studies />} />
+          <Route path="/studies/:groupId" element={<StudySignup />} />
           <Route path="/connect" element={<Connect />} />
           <Route path="/about" element={<About />} />
         </Routes>
