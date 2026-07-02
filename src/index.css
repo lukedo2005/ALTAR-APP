@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Beau+Rivage&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap");
 
 @theme {
   --color-altar-black: #000000;
@@ -8,9 +8,14 @@
   --color-altar-white: #ffffff;
   --color-altar-grey: #5a5a62;
 
-  --font-display: "Jost", sans-serif;
-  --font-script: "Beau Rivage", cursive;
+  --font-display: "Archivo", sans-serif;
+  --font-script: "Archivo", sans-serif;
   --font-body: "Inter", sans-serif;
+}
+
+.font-display,
+.font-script {
+  font-weight: 700;
 }
 
 html,
