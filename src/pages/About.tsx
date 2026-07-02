@@ -1,5 +1,5 @@
 import SectionLabel from "../components/SectionLabel";
-import StarMark from "../components/StarMark";
+import altarMark from "../assets/altar-mark.png";
 import WordMark from "../components/WordMark";
 import {
   CHAPEL_SESSION_ADDRESS,
@@ -11,7 +11,7 @@ export default function About() {
   return (
     <div className="px-5 pb-8 pt-6">
       <header className="flex flex-col items-center gap-3 text-center">
-        <StarMark className="h-8 w-8 text-altar-red" />
+        <img src={altarMark} alt="The Altar" className="h-14 w-14" />
         <WordMark size="sm" />
         <p className="mx-auto mt-2 max-w-xs font-body text-sm text-altar-grey">
           A worship and prayer ministry where together we unite in pursuit of the presence of

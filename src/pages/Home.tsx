@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AtSign } from "lucide-react";
-import StarMark from "../components/StarMark";
+import altarMark from "../assets/altar-mark.png";
 import WordMark from "../components/WordMark";
 import SectionLabel from "../components/SectionLabel";
 import {
@@ -43,7 +43,7 @@ export default function Home() {
     <div className="px-5 pb-8 pt-6">
       {/* Hero */}
       <header className="flex flex-col items-center gap-3 text-center">
-        <StarMark className="h-10 w-10 text-altar-red" />
+        <img src={altarMark} alt="The Altar" className="h-16 w-16" />
         <WordMark size="lg" />
         <p className="max-w-xs font-display text-sm uppercase tracking-[0.2em] text-altar-ink/70">
           A meeting place for God and Gen Z.

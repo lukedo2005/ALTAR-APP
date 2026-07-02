@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { Bell } from "lucide-react";
-import StarMark from "./StarMark";
+import altarMark from "../assets/altar-mark.png";
 import BottomNav from "./BottomNav";
 import NotificationsSheet from "./NotificationsSheet";
 import { getNotifications, type NotificationItem } from "../data/notifications";
@@ -19,7 +19,7 @@ function Header({ unreadCount, onBell }: { unreadCount: number; onBell: () => vo
   return (
     <div className="flex h-[52px] items-center justify-between border-b border-altar-line bg-white px-[18px]">
       <div className="flex items-center gap-2">
-        <StarMark className="h-4 w-4 text-altar-red" />
+        <img src={altarMark} alt="" className="h-7 w-7" />
         <span className="font-display text-sm tracking-wide text-altar-ink">The Altar</span>
       </div>
       <button onClick={onBell} className="relative" aria-label="Notifications">
