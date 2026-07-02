@@ -3,10 +3,14 @@
 
 @theme {
   --color-altar-black: #000000;
+  --color-altar-ink: #17171a;
   --color-altar-cream: #fdfbd4;
   --color-altar-red: #cc0000;
   --color-altar-white: #ffffff;
   --color-altar-grey: #5a5a62;
+  --color-altar-mist: #f6f5f0;
+  --color-altar-line: #e6e3d8;
+  --color-altar-bezel: #0e1115;
 
   --font-display: "Archivo", sans-serif;
   --font-script: "Archivo", sans-serif;
@@ -20,8 +24,8 @@
 
 html,
 body {
-  background-color: var(--color-altar-black);
-  color: var(--color-altar-white);
+  background-color: var(--color-altar-mist);
+  color: var(--color-altar-ink);
 }
 
 body {
@@ -33,12 +37,18 @@ body {
 
 #root {
   min-height: 100svh;
-  max-width: 560px;
-  margin: 0 auto;
   position: relative;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 ::selection {
   background-color: var(--color-altar-red);
-  color: var(--color-altar-cream);
+  color: var(--color-altar-white);
 }

@@ -1,6 +1,6 @@
 type WordMarkProps = {
   size?: "sm" | "md" | "lg";
-  color?: "cream" | "white";
+  color?: "ink" | "white";
 };
 
 const sizes = {
@@ -10,8 +10,8 @@ const sizes = {
 };
 
 /** Primary wordmark: "THE" and "Altar", same font/size/color. */
-export default function WordMark({ size = "md", color = "white" }: WordMarkProps) {
-  const textColor = color === "cream" ? "text-altar-cream" : "text-altar-white";
+export default function WordMark({ size = "md", color = "ink" }: WordMarkProps) {
+  const textColor = color === "white" ? "text-altar-white" : "text-altar-ink";
   const s = sizes[size];
 
   return (

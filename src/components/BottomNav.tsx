@@ -1,37 +1,47 @@
 import { NavLink } from "react-router-dom";
-import StarMark from "./StarMark";
+import { Home, BookOpen, HeartHandshake, Info } from "lucide-react";
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/studies", label: "Studies" },
-  { to: "/connect", label: "Connect" },
-  { to: "/about", label: "About" },
+  { to: "/", label: "Home", icon: Home },
+  { to: "/studies", label: "Studies", icon: BookOpen },
+  { to: "/connect", label: "Connect", icon: HeartHandshake },
+  { to: "/about", label: "About", icon: Info },
 ];
 
 export default function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-altar-black/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[560px] items-stretch justify-between px-2 pb-[env(safe-area-inset-bottom)]">
-        {links.map((link) => (
-          <NavLink
-            key={link.to}
-            to={link.to}
-            end={link.to === "/"}
-            className={({ isActive }) =>
-              `flex flex-1 flex-col items-center gap-1 py-3 font-display text-[11px] uppercase tracking-[0.15em] transition-colors ${
-                isActive ? "text-altar-red" : "text-altar-grey"
-              }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <StarMark className={`h-4 w-4 ${isActive ? "opacity-100" : "opacity-50"}`} />
+    <div className="absolute inset-x-0 bottom-0 flex h-[74px] border-t border-altar-line bg-white pb-3">
+      {links.map((link) => (
+        <NavLink
+          key={link.to}
+          to={link.to}
+          end={link.to === "/"}
+          className="relative flex flex-1 flex-col items-center justify-center gap-1 pt-2.5"
+        >
+          {({ isActive }) => (
+            <>
+              {isActive && (
+                <span
+                  className="absolute top-0 h-[3.5px] w-5 rounded-full bg-altar-red"
+                  style={{ transform: "skewX(-12deg)" }}
+                />
+              )}
+              <link.icon
+                size={21}
+                color={isActive ? "#cc0000" : "#5a5a62"}
+                strokeWidth={isActive ? 2.4 : 2}
+              />
+              <span
+                className={`font-body text-[10.5px] ${
+                  isActive ? "font-bold text-altar-red" : "font-medium text-altar-grey"
+                }`}
+              >
                 {link.label}
-              </>
-            )}
-          </NavLink>
-        ))}
-      </div>
-    </nav>
+              </span>
+            </>
+          )}
+        </NavLink>
+      ))}
+    </div>
   );
 }

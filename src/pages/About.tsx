@@ -9,7 +9,7 @@ import {
 
 export default function About() {
   return (
-    <div className="px-5 pb-28 pt-10">
+    <div className="px-5 pb-8 pt-6">
       <header className="flex flex-col items-center gap-3 text-center">
         <StarMark className="h-8 w-8 text-altar-red" />
         <WordMark size="sm" />
@@ -20,16 +20,16 @@ export default function About() {
       </header>
 
       {/* Mission / Vision / Core Belief */}
-      <section className="mt-10 space-y-6">
+      <section className="mt-8 space-y-5 rounded-2xl border border-altar-line bg-white p-5">
         <div>
           <SectionLabel>Mission</SectionLabel>
-          <p className="mt-2 font-body text-altar-white">
+          <p className="mt-2 font-body text-altar-ink">
             To know God personally, dwell in His presence daily, and build community.
           </p>
         </div>
         <div>
           <SectionLabel>Vision</SectionLabel>
-          <p className="mt-2 font-body text-altar-white">
+          <p className="mt-2 font-body text-altar-ink">
             To create space for the presence of God to be encountered and the character of God
             made known — expanding the territory of God's dwelling place in the hearts and
             souls of Gen Z.
@@ -37,7 +37,7 @@ export default function About() {
         </div>
         <div>
           <SectionLabel>Core Belief</SectionLabel>
-          <p className="mt-2 font-body text-altar-white">
+          <p className="mt-2 font-body text-altar-ink">
             God is on the move in our generation, and we believe that He wants you to be a part
             of it.
           </p>
@@ -45,15 +45,18 @@ export default function About() {
       </section>
 
       {/* Chapel Sessions */}
-      <section className="mt-10 rounded-2xl bg-altar-red p-6">
+      <section
+        className="mt-6 rounded-2xl bg-altar-red p-6"
+        style={{ boxShadow: "0 12px 22px -14px rgba(204,0,0,0.7)" }}
+      >
         <SectionLabel color="cream">Thursday Night Worship</SectionLabel>
-        <p className="mt-2 font-script text-4xl text-altar-cream">Chapel Sessions</p>
-        <p className="mt-3 font-body text-altar-white/90">
+        <p className="mt-2 font-display text-3xl text-white">Chapel Sessions</p>
+        <p className="mt-3 font-body text-white/90">
           Every Thursday night we gather at {CHAPEL_SESSION_LOCATION} for worship, prayer, and a
           short teaching from the Word — space to encounter and connect with God as we worship,
           surrender, and seek His presence.
         </p>
-        <div className="mt-4 space-y-1 border-t border-altar-cream/20 pt-4 font-body text-sm text-altar-white/80">
+        <div className="mt-4 space-y-1 border-t border-white/20 pt-4 font-body text-sm text-white/80">
           <p>{CHAPEL_SESSION_TIME}, Thursdays</p>
           <p>{CHAPEL_SESSION_LOCATION}</p>
           <p>{CHAPEL_SESSION_ADDRESS}</p>
@@ -61,15 +64,15 @@ export default function About() {
       </section>
 
       {/* Outreach */}
-      <section className="mt-10">
+      <section className="mt-6 rounded-2xl border border-altar-line bg-white p-5">
         <SectionLabel>Outreach</SectionLabel>
-        <p className="mt-2 font-body text-altar-white">
+        <p className="mt-2 font-body text-altar-ink">
           The Altar was launched on October 7th, 2024 by a team of eight teenagers hungry for
           the presence of God. What began with a little over 60 high school students has since
           grown to reach high school and college students across the metro area, gathering
           monthly and now weekly at Chapel Sessions to worship together.
         </p>
-        <p className="mt-3 font-body text-altar-white">
+        <p className="mt-3 font-body text-altar-ink">
           Discipleship starts through relationship and connection. Beyond Thursday nights, our
           Bible Studies and Small Groups create ongoing space to build community, share stories,
           and dive deep into the Word together — and RUN CLUB welcomes anyone, any grade, into
@@ -82,27 +85,27 @@ export default function About() {
       </section>
 
       {/* Connect */}
-      <section className="mt-10">
+      <section className="mt-6">
         <SectionLabel>Follow Along</SectionLabel>
         <a
           href="https://instagram.com/at.thealtar"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 flex items-center justify-between rounded-2xl border border-white/10 px-5 py-4 active:bg-white/5"
+          className="mt-3 flex flex-col gap-0.5 rounded-2xl border border-altar-line bg-white px-5 py-4 active:scale-[0.99]"
         >
-          <span className="font-body text-altar-white">Instagram</span>
-          <span className="font-display text-xs uppercase tracking-[0.15em] text-altar-red">
-            @at.thealtar
+          <span className="font-display text-[11px] uppercase tracking-[0.15em] text-altar-grey">
+            Instagram
           </span>
+          <span className="font-body font-semibold text-altar-red">@at.thealtar</span>
         </a>
         <a
           href="mailto:thealtar24@gmail.com"
-          className="mt-3 flex items-center justify-between rounded-2xl border border-white/10 px-5 py-4 active:bg-white/5"
+          className="mt-3 flex flex-col gap-0.5 rounded-2xl border border-altar-line bg-white px-5 py-4 active:scale-[0.99]"
         >
-          <span className="font-body text-altar-white">Email</span>
-          <span className="font-display text-xs uppercase tracking-[0.15em] text-altar-red">
-            thealtar24@gmail.com
+          <span className="font-display text-[11px] uppercase tracking-[0.15em] text-altar-grey">
+            Email
           </span>
+          <span className="font-body font-semibold text-altar-red">thealtar24@gmail.com</span>
         </a>
       </section>
     </div>
