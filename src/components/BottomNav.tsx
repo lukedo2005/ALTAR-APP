@@ -10,7 +10,10 @@ const links = [
 
 export default function BottomNav() {
   return (
-    <div className="absolute inset-x-0 bottom-0 flex h-[74px] border-t border-altar-line bg-white pb-3">
+    <div
+      className="flex h-[74px] shrink-0 border-t border-altar-line bg-white pb-3"
+      style={{ height: "calc(74px + env(safe-area-inset-bottom))", paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+    >
       {links.map((link) => (
         <NavLink
           key={link.to}

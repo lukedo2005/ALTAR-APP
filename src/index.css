@@ -53,6 +53,37 @@ body {
   color: var(--color-altar-white);
 }
 
+/* Device mockup frame: shows a phone bezel on desktop for demo purposes,
+   collapses to true full-bleed content on real phone-sized screens so the
+   app doesn't render a fake phone inside the user's actual phone. */
+.device-frame {
+  width: min(412px, 100%);
+  height: min(860px, 94vh);
+  border-radius: 38px;
+  border: 10px solid var(--color-altar-bezel);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.45);
+}
+.device-status-bar {
+  display: flex;
+}
+
+@media (max-width: 640px) {
+  .device-frame-outer {
+    padding: 0;
+  }
+  .device-frame {
+    width: 100%;
+    height: 100dvh;
+    height: 100svh;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .device-status-bar {
+    display: none;
+  }
+}
+
 @keyframes splash-glow {
   0% {
     opacity: 0;
