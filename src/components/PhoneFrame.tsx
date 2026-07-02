@@ -1,8 +1,9 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Bell } from "lucide-react";
 import altarMark from "../assets/altar-mark.png";
 import BottomNav from "./BottomNav";
 import NotificationsSheet from "./NotificationsSheet";
+import Splash from "./Splash";
 import { getNotifications, type NotificationItem } from "../data/notifications";
 
 function StatusBar() {
@@ -35,7 +36,18 @@ function Header({ unreadCount, onBell }: { unreadCount: number; onBell: () => vo
 export default function PhoneFrame({ children }: { children: ReactNode }) {
   const [notifications, setNotifications] = useState<NotificationItem[]>(getNotifications());
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
+  const [splashFading, setSplashFading] = useState(false);
   const unreadCount = notifications.filter((n) => n.unread).length;
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => setSplashFading(true), 1300);
+    const removeTimer = setTimeout(() => setShowSplash(false), 1800);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
+  }, []);
 
   function markRead(id: string) {
     setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, unread: false } : n)));
@@ -73,6 +85,7 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
           onMarkRead={markRead}
           onMarkAllRead={markAllRead}
         />
+        {showSplash && <Splash fading={splashFading} />}
       </div>
     </div>
   );
