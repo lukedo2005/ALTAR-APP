@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Eye, EyeOff, Fingerprint } from "lucide-react";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import altarMark from "../assets/altar-mark-white.png";
 import WordMark from "../components/WordMark";
 
@@ -178,7 +178,7 @@ export default function Login({ onComplete }: { onComplete: () => void }) {
             onClick={faceId}
             className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-altar-line py-3.5 font-body text-[15px] font-semibold text-altar-ink"
           >
-            <Fingerprint size={18} /> Sign in with Face ID
+            Sign in with Face ID
           </button>
         </>
       )}
