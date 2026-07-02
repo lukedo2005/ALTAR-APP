@@ -18,12 +18,12 @@ export default function StudySignup() {
   const [school, setSchool] = useState("");
   const [testimony, setTestimony] = useState("");
   const [howFound, setHowFound] = useState("");
-  const [contact, setContact] = useState("");
+  const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !age.trim() || !testimony.trim() || !howFound.trim() || !contact.trim()) {
+    if (!name.trim() || !age.trim() || !testimony.trim() || !howFound.trim() || !phone.trim()) {
       return;
     }
     setSubmitted(true);
@@ -149,13 +149,14 @@ export default function StudySignup() {
 
             <div>
               <label className="font-display text-xs uppercase tracking-[0.15em] text-altar-grey">
-                Email or Phone Number
+                Phone Number
               </label>
               <input
-                type="text"
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-                placeholder="you@email.com or (555) 123-4567"
+                type="tel"
+                inputMode="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="(555) 123-4567"
                 className="mt-2 w-full rounded-xl border border-altar-line bg-white px-4 py-3 font-body text-altar-ink placeholder:text-altar-grey/70 focus:border-altar-red focus:outline-none"
               />
             </div>
