@@ -1,11 +1,24 @@
 import { useState, type FormEvent } from "react";
+import { Check } from "lucide-react";
 import SectionLabel from "../components/SectionLabel";
 import StarMark from "../components/StarMark";
+import { serveTeams } from "../data/serveTeams";
 
 export default function Connect() {
   const [name, setName] = useState("");
   const [request, setRequest] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [joinedTeams, setJoinedTeams] = useState<Set<string>>(new Set());
+
+  // Local-only toggle — no backend, so joining doesn't notify anyone yet.
+  function toggleTeam(id: string) {
+    setJoinedTeams((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   // No backend is wired up yet — this simulates submission locally so nothing
   // is transmitted or stored anywhere. Prayer requests must stay private by
@@ -90,6 +103,42 @@ export default function Connect() {
           </button>
         </form>
       )}
+
+      <section className="mt-10">
+        <SectionLabel>Serve Teams</SectionLabel>
+        <p className="mt-2 font-body text-sm text-altar-grey">
+          Get plugged in and help make Chapel Sessions happen.
+        </p>
+        <div className="mt-3 space-y-3">
+          {serveTeams.map((team) => {
+            const joined = joinedTeams.has(team.id);
+            return (
+              <div
+                key={team.id}
+                className="flex items-start justify-between gap-3 rounded-2xl border border-altar-line bg-white p-5"
+              >
+                <div className="min-w-0">
+                  <p className="font-display text-lg uppercase tracking-wide text-altar-ink">
+                    {team.name}
+                  </p>
+                  <p className="mt-1 font-body text-sm text-altar-grey">{team.description}</p>
+                </div>
+                <button
+                  onClick={() => toggleTeam(team.id)}
+                  className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 font-display text-xs uppercase tracking-[0.1em] transition-colors ${
+                    joined
+                      ? "bg-altar-red text-white"
+                      : "border border-altar-line text-altar-red"
+                  }`}
+                >
+                  {joined && <Check size={13} />}
+                  {joined ? "Joined" : "Join"}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="mt-10">
         <SectionLabel>Reach Us</SectionLabel>
