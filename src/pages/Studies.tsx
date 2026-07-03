@@ -58,7 +58,9 @@ export default function Studies() {
     <div className="px-5 pb-8 pt-6">
       <header className="text-center">
         <SectionLabel>Discipleship</SectionLabel>
-        <h1 className="mt-2 font-display text-4xl text-altar-ink">Bible Study Groups</h1>
+        <h1 className="mt-2 font-display text-4xl uppercase tracking-wide text-altar-ink">
+          Bible Study Groups
+        </h1>
         <p className="mx-auto mt-3 max-w-xs font-body text-sm text-altar-grey">
           Discipleship starts through relationship and connection — time set aside to build
           community, share stories, and dive deep into the Word of God together.

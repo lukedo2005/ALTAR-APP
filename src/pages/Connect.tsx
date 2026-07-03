@@ -36,7 +36,9 @@ export default function Connect() {
     <div className="px-5 pb-8 pt-6">
       <header className="text-center">
         <SectionLabel>Connect</SectionLabel>
-        <h1 className="mt-2 font-display text-4xl text-altar-ink">Prayer Requests</h1>
+        <h1 className="mt-2 font-display text-4xl uppercase tracking-wide text-altar-ink">
+          Prayer Requests
+        </h1>
         <p className="mx-auto mt-3 max-w-xs font-body text-sm text-altar-grey">
           Come as you are. Every request is kept private and seen only by our prayer team.
         </p>
