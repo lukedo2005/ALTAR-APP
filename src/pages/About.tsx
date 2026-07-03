@@ -4,6 +4,8 @@ import WordMark from "../components/WordMark";
 import InstagramIcon from "../components/icons/InstagramIcon";
 import SpotifyIcon from "../components/icons/SpotifyIcon";
 import YoutubeIcon from "../components/icons/YoutubeIcon";
+import AppleIcon from "../components/icons/AppleIcon";
+import GoogleIcon from "../components/icons/GoogleIcon";
 import {
   CHAPEL_SESSION_ADDRESS,
   CHAPEL_SESSION_LOCATION,
@@ -12,6 +14,10 @@ import {
 
 const SPOTIFY_URL = "https://open.spotify.com/show/3UGEPuXrYYLkOP0vHLACzf";
 const YOUTUBE_URL = "https://www.youtube.com/@At.thealtar";
+const APPLE_MAPS_URL =
+  "https://maps.apple.com/place?place-id=I6E00E84771E19224&address=3615+Chelmsford+Rd+NE%2C+Minneapolis%2C+MN++55418%2C+United+States&coordinate=45.034488%2C-93.210638&name=Elmwood+Church&_provider=9902";
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/place/Elmwood+Church/@45.0344833,-93.2130752,17z/data=!3m1!4b1!4m6!3m5!1s0x52b32f5025609fd1:0x56a52ca9d543946a!8m2!3d45.0344833!4d-93.2105003!16s%2Fg%2F11rd9lb82c?entry=ttu&g_ep=EgoyMDI2MDYyOS4wIKXMDSoASAFQAw%3D%3D";
 
 export default function About() {
   return (
@@ -66,6 +72,37 @@ export default function About() {
           <p>{CHAPEL_SESSION_TIME}, Thursdays</p>
           <p>{CHAPEL_SESSION_LOCATION}</p>
           <p>{CHAPEL_SESSION_ADDRESS}</p>
+        </div>
+      </section>
+
+      {/* Location */}
+      <section className="mt-6 rounded-2xl border border-altar-line bg-white p-5">
+        <SectionLabel>Location</SectionLabel>
+        <p className="mt-2 font-body text-altar-ink">{CHAPEL_SESSION_LOCATION}</p>
+        <p className="font-body text-sm text-altar-grey">{CHAPEL_SESSION_ADDRESS}</p>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <a
+            href={APPLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 rounded-xl border border-altar-line py-3 active:scale-[0.99]"
+          >
+            <AppleIcon size={16} className="text-altar-red" />
+            <span className="font-display text-xs uppercase tracking-[0.1em] text-altar-ink">
+              Apple Maps
+            </span>
+          </a>
+          <a
+            href={GOOGLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 rounded-xl border border-altar-line py-3 active:scale-[0.99]"
+          >
+            <GoogleIcon size={16} className="text-altar-red" />
+            <span className="font-display text-xs uppercase tracking-[0.1em] text-altar-ink">
+              Google Maps
+            </span>
+          </a>
         </div>
       </section>
 
