@@ -1,10 +1,9 @@
-import { BookOpen, MessageCircle, Sparkles } from "lucide-react";
+import { BookOpen, Sparkles } from "lucide-react";
 import type { NotificationItem } from "../data/notifications";
 
 const ICONS = {
   verse: { Icon: BookOpen, bg: "rgba(204,0,0,0.1)", color: "#cc0000" },
   reminder: { Icon: Sparkles, bg: "rgba(204,0,0,0.1)", color: "#cc0000" },
-  message: { Icon: MessageCircle, bg: "rgba(204,0,0,0.1)", color: "#cc0000" },
 } as const;
 
 type NotificationsSheetProps = {

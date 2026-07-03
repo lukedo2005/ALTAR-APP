@@ -8,7 +8,7 @@ import {
 
 export type NotificationItem = {
   id: string;
-  icon: "verse" | "reminder" | "message";
+  icon: "verse" | "reminder";
   title: string;
   body: string;
   time: string;
@@ -35,12 +35,7 @@ function dailyVerse() {
   return DAILY_VERSES[dayOfYear % DAILY_VERSES.length];
 }
 
-const LEADER_MESSAGE = {
-  leader: "Norah",
-  body: "So glad you were with us this week. Praying for you as you seek Him — can't wait to dig into the Word together again soon.",
-};
-
-/** Builds today's notification set: verse of the day, a Chapel Session reminder, and a leader message. */
+/** Builds today's notification set: verse of the day and a Chapel Session reminder. */
 export function getNotifications(): NotificationItem[] {
   const verse = dailyVerse();
   const nextSession = getUpcomingSessions(1)[0];
@@ -68,14 +63,6 @@ export function getNotifications(): NotificationItem[] {
 
   return [
     reminder,
-    {
-      id: "message",
-      icon: "message",
-      title: `New message from ${LEADER_MESSAGE.leader}`,
-      body: LEADER_MESSAGE.body,
-      time: "Yesterday",
-      unread: true,
-    },
     {
       id: "verse",
       icon: "verse",
