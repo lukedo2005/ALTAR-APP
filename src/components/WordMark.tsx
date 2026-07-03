@@ -15,7 +15,7 @@ export default function WordMark({ size = "md", color = "ink" }: WordMarkProps) 
   const s = sizes[size];
 
   return (
-    <div className={`flex items-baseline gap-2 ${textColor}`}>
+    <div className={`flex items-baseline gap-2 uppercase ${textColor}`}>
       <span className={`font-display leading-none ${s}`}>The</span>
       <span className={`font-display leading-none ${s}`}>Altar</span>
     </div>

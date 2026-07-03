@@ -24,7 +24,9 @@ function Header({ unreadCount, onBell }: { unreadCount: number; onBell: () => vo
     >
       <div className="flex items-center gap-2">
         <img src={altarMark} alt="" className="h-7 w-7" />
-        <span className="font-display text-sm tracking-wide text-altar-ink">The Altar</span>
+        <span className="font-display text-sm uppercase tracking-wide text-altar-ink">
+          The Altar
+        </span>
       </div>
       <button onClick={onBell} className="relative" aria-label="Notifications">
         <Bell size={20} className="text-altar-grey" />
