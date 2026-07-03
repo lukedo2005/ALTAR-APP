@@ -21,3 +21,7 @@ export const serveTeams: ServeTeam[] = [
     description: "Help set up and break down before and after sessions.",
   },
 ];
+
+export function getServeTeam(id: string): ServeTeam | undefined {
+  return serveTeams.find((t) => t.id === id);
+}
